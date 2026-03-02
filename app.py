@@ -98,9 +98,9 @@ def get_user_input():
 @st.cache_resource
 def get_model(reg = 0):
     if reg==0:
-        model = joblib.load(r"model\reg_model.pkl")
+        model = joblib.load(r"model/reg_model.pkl")
     else:
-        model = joblib.load(r"model\cls_model.pkl")
+        model = joblib.load(r"model/cls_model.pkl")
     return model
 
 user_data, user_data_reg = get_user_input()
@@ -122,4 +122,5 @@ if st.button("Predict"):
         prediction = reg_model.predict(user_data_reg.iloc[[0]])
 
         st.write(f"Max EMI approval amount Rs.: { np.expm1(prediction[0])}")
+
 
