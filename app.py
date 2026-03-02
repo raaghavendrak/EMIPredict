@@ -5,8 +5,6 @@ import numpy as np
 import joblib
 from sklearn.preprocessing import StandardScaler
 
-st.title("Loan Approval System")
-
 #fetch data
 df_emi = pd.read_csv(r"Data/emi_prediction_final.csv.gz")
 
@@ -122,6 +120,7 @@ if st.button("Predict"):
         prediction = reg_model.predict(user_data_reg.iloc[[0]])
         amt = round(np.expm1(prediction[0]), 2)
         st.write(f"Max EMI approval amount Rs.: {amt }")
+
 
 
 
