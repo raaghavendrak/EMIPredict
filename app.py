@@ -47,13 +47,13 @@ def get_user_input():
 
         monthly_salary = st.number_input('Monthly Salary', min_value=0, max_value=500000, step=1, value=20000)
         years_of_employment = st.number_input('Years of experience', min_value=0, max_value=50, step=1, value=2)
-        monthly_expense = st.number_input('Monthly Expense', min_value=0, max_value=200000, step=1000, value=10000)
     with col3:
         options = ['No','Yes']
         existing_loans = options.index(st.radio("Loan exists",options, horizontal=True))
         
         existing_EMI = st.number_input('Existing EMI', min_value=0, max_value=50000, step=1, value=0)
         liquid_amt = st.number_input('Liquidity/Assets', min_value=0, max_value=2000000, step=1000, value=0)
+        monthly_expense = st.number_input('Monthly Expense', min_value=0, max_value=200000, step=1000, value=10000)
     with col4:
         credit_score = st.number_input('Credit Score', min_value=300, max_value=850, step=1, value=650)
         options = ['Home Appliances','Personal Loan','E-commerce Shopping','Education','Vehicle']
@@ -120,6 +120,7 @@ if st.button("Predict"):
         prediction = reg_model.predict(user_data_reg.iloc[[0]])
         amt = round(np.expm1(prediction[0]), 2)
         st.write(f"Max EMI approval amount Rs.: {amt }")
+
 
 
 
