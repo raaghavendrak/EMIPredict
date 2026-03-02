@@ -120,8 +120,9 @@ if st.button("Predict"):
         if reg_model == None:
             print('Could not load regression model')
         prediction = reg_model.predict(user_data_reg.iloc[[0]])
+        amt = round(np.expm1(prediction[0]), 2)
+        st.write(f"Max EMI approval amount Rs.: {amt }")
 
-        st.write(f"Max EMI approval amount Rs.: { np.expm1(prediction[0])}")
 
 
 
