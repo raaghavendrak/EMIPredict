@@ -8,7 +8,7 @@ from sklearn.preprocessing import StandardScaler
 st.title("Loan Approval System")
 
 #fetch data
-df_emi = pd.read_csv(r"Data\emi_prediction_final.csv")
+df_emi = pd.read_csv(r"Data\emi_prediction_final.csv.gz")
 
 #scale the data
 scalar = StandardScaler()
@@ -120,4 +120,5 @@ if st.button("Predict"):
         if reg_model == None:
             print('Could not load regression model')
         prediction = reg_model.predict(user_data_reg.iloc[[0]])
+
         st.write(f"Max EMI approval amount Rs.: { np.expm1(prediction[0])}")
